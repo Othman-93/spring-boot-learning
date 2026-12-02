@@ -19,9 +19,27 @@ public class CurddemoApplication {
 	@Bean
 	public CommandLineRunner commandLineRunner(StudentDAO studentDAO) {
 		return runner -> {
-			ctreateStudent(studentDAO);
+			// ctreateStudent(studentDAO);
+			readStudent(studentDAO);
 	};
 
+	}
+
+	private void readStudent(StudentDAO studentDAO) {
+		//create a student object
+		System.out.println("Creating a new student object . . .");
+		Student temStudent = new Student("Aya", "Alousi", "Aya.alousi@gmail.com");			
+		//save the student 
+		studentDAO.save(temStudent);
+		//display id of the saved student
+		 int theId = temStudent.getId();
+		 System.out.println("Saved student. Generated id: " + theId);
+		//retrive student based on the id: primeray key
+		System.out.println("retriving student from database . . .");
+		 Student myStudent = studentDAO.findById(theId);
+
+		//display student 
+		System.out.println("Found the student: " + myStudent);
 	}
 
 	private void ctreateStudent(StudentDAO studentDAO) {
